@@ -1,6 +1,6 @@
 [package]
 name = "via-rail-gtfsrt"
-version = "0.3.1"
+version = "0.4.0"
 edition = "2024"
 description = "Converts Via Rail train tracker to a Vehicle and trip GTFS Realtime feed"
 license = "AGPL-3.0"
@@ -10,7 +10,7 @@ repository = "https://github.com/catenarytransit/via-rail-gtfsrt"
 [dependencies]
 jiff = { version = "0.2.39", default-features = false, features = ["std", "serde"] }
 gtfs-realtime = "0.2.0"
-gtfs-structures = "0.46.1"
+gtfs-structures = "0.52.0"
 reqwest = "0.12.5"
 serde = { version = "1.0.204", features = ["derive"] }
 serde_json = "1.0.122"
