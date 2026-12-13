@@ -8,12 +8,15 @@ authors = ["Kyler Chin <kyler@catenarymaps.org>"]
 repository = "https://github.com/catenarytransit/via-rail-gtfsrt"
 
 [dependencies]
-jiff = { version = "0.2.39", default-features = false, features = ["std", "serde"] }
+jiff = { version = "=1.1.1", default-features = false, features = ["std", "serde"] }
 gtfs-realtime = "0.2.0"
-gtfs-structures = "0.52.0"
+gtfs-structures = "0.52.1"
 reqwest = "0.12.5"
 serde = { version = "1.0.204", features = ["derive"] }
 serde_json = "1.0.122"
 
 [dev-dependencies]
 tokio = { version = "1.39.2", features = ["full"] }
+
+[patch.crates-io]
+gtfs-structures = { git = "https://github.com/catenarytransit/gtfs-structure", rev = "fc2202aa654be4aa7ed11084ad9608f76465e965" }
