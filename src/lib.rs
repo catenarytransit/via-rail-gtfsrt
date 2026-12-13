@@ -89,7 +89,7 @@ fn find_best_trip_match<'a>(
     print_debug: bool,
     trip_short_name: &str,
 ) -> Option<(&'a str, &'a str, String, i64)> {
-    let rt_local = rt_first_scheduled_time.to_zoned(timezone::get("America/Toronto"));
+    let rt_local = rt_first_scheduled_time.to_zoned_datetime(timezone::get("America/Toronto"));
     let rt_date = rt_local.date();
     let rt_seconds_from_midnight = i64::from(rt_local.hour()) * 3600
         + i64::from(rt_local.minute()) * 60
