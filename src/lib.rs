@@ -78,7 +78,7 @@ pub struct EstimatedAndScheduled {
 struct TripCandidate<'a> {
     trip_id: &'a str,
     route_id: &'a str,
-    trip: &'a gtfs_structures::Trip,
+    trip: &'a gtfs_rapide::Trip,
 }
 
 /// Find the best matching trip by comparing the realtime scheduled time against GTFS stop_times.
@@ -134,13 +134,13 @@ fn find_best_trip_match<'a>(
 }
 
 pub async fn get_via_rail_gtfs_rt(
-    gtfs: &gtfs_structures::Gtfs,
+    gtfs: &gtfs_rapide::Gtfs,
 ) -> Result<GtfsViaRailResults, Box<dyn Error + Sync + Send>> {
     get_via_rail_gtfs_rt_internal(gtfs, false).await
 }
 
 pub async fn get_via_rail_gtfs_rt_debug(
-    gtfs: &gtfs_structures::Gtfs,
+    gtfs: &gtfs_rapide::Gtfs,
 ) -> Result<GtfsViaRailResults, Box<dyn Error + Sync + Send>> {
     get_via_rail_gtfs_rt_internal(gtfs, true).await
 }
@@ -161,7 +161,7 @@ fn convert_localized_text_to_translated_string(text: &LocalizedText) -> Translat
 }
 
 async fn get_via_rail_gtfs_rt_internal(
-    gtfs: &gtfs_structures::Gtfs,
+    gtfs: &gtfs_rapide::Gtfs,
     print_debug: bool,
 ) -> Result<GtfsViaRailResults, Box<dyn Error + Sync + Send>> {
     // Build trip_short_name -> Vec<TripCandidate> lookup (1-to-many)
@@ -440,7 +440,7 @@ mod tests {
 
     #[tokio::test]
     async fn it_works() {
-        let gtfs = gtfs_structures::Gtfs::from_url_async(
+        let gtfs = gtfs_rapide::Gtfs::from_url_async(
             "https://www.viarail.ca/sites/all/files/gtfs/viarail.zip",
         )
         .await
@@ -518,8 +518,8 @@ mod jiff_regressions {
     use super::*;
     #[test]
     fn matches_using_toronto_service_date_before_utc_midnight() {
-        let trip = gtfs_structures::Trip {
-            stop_times: vec![gtfs_structures::StopTime {
+        let trip = gtfs_rapide::Trip {
+            stop_times: vec![gtfs_rapide::StopTime {
                 departure_time: Some(23 * 3600 + 30 * 60),
                 ..Default::default()
             }],
